@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Chasing Greatness for Us: the CCGU workflow</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<style>* { margin: 0 }
+html { background: #0E1014 }
+body { font: 32px/1.2 sans-serif; width: 1920px; transform-origin: 0 0 }
+body > section { width: 1920px !important; height: 1080px !important; overflow: hidden !important; box-sizing: border-box !important; position: relative; isolation: isolate; margin-bottom: 24px }
+aside { display: none !important }
+h1 { font-size: 96px; font-weight: 600 } h2 { font-size: 64px; font-weight: 600 } h3 { font-size: 44px; font-weight: 600 }
+p, li, h1, h2, h3 { overflow-wrap: break-word; text-wrap: pretty }</style><link rel="stylesheet" href="project/deck.css"></head>
+<body><section id="cover" class="dark cover" data-transition="fade">
+<p class="mark">ccgu</p>
+<div class="cover-text">
+<h1>Claude Chasing Greatness for Us</h1>
+<p class="lead">How I run Claude Code: four models, three systems, ten agents at a time.</p>
+</div>
+<div class="draw">
+<svg width="1664" height="370" viewBox="0 0 1664 370" aria-label="Fable orchestrates and hands the goal to Opus, which writes the plan. Sonnet builds from the plan in rounds of ten agents. Haiku collects from the web into memory, which the plan reads."><path d="M146 150 H354" stroke="#5C5E62" stroke-width="2" fill="none"/><path d="M406 150 H600" stroke="#5C5E62" stroke-width="2" fill="none"/><path d="M676 150 H836" stroke="#5C5E62" stroke-width="2" fill="none"/><path d="M110 186 V310 H350" stroke="#5C5E62" stroke-width="2" fill="none"/><path d="M410 310 H600" stroke="#5C5E62" stroke-width="2" fill="none"/><path d="M638 286 V199" stroke="#5C5E62" stroke-width="2" fill="none"/><circle cx="110" cy="150" r="36" fill="#FFFFFF"/><circle cx="380" cy="150" r="26" fill="#FFFFFF"/><rect x="600" y="101" width="76" height="98" rx="4" fill="#171A20" stroke="#FFFFFF" stroke-width="2"/><rect x="616" y="125" width="44" height="4" fill="#FFFFFF"/><rect x="616" y="145" width="44" height="4" fill="#FFFFFF"/><rect x="616" y="165" width="28" height="4" fill="#FFFFFF"/><circle cx="362" cy="310" r="7" fill="#FFFFFF"/><circle cx="380" cy="310" r="7" fill="#FFFFFF"/><circle cx="398" cy="310" r="7" fill="#FFFFFF"/><rect x="600" y="286" width="76" height="48" rx="4" fill="#D0D1D2"/><circle cx="880" cy="24" r="10" fill="#FFFFFF" fill-opacity="1"/><circle cx="880" cy="56" r="10" fill="#FFFFFF" fill-opacity="1"/><circle cx="880" cy="88" r="10" fill="#FFFFFF" fill-opacity="1"/><circle cx="880" cy="120" r="10" fill="#FFFFFF" fill-opacity="1"/><circle cx="880" cy="152" r="10" fill="#FFFFFF" fill-opacity="1"/><circle cx="880" cy="184" r="10" fill="#FFFFFF" fill-opacity="1"/><circle cx="880" cy="216" r="10" fill="#FFFFFF" fill-opacity="1"/><circle cx="880" cy="248" r="10" fill="#FFFFFF" fill-opacity="1"/><circle cx="880" cy="280" r="10" fill="#FFFFFF" fill-opacity="1"/><circle cx="880" cy="312" r="10" fill="#FFFFFF" fill-opacity="1"/><circle cx="995" cy="24" r="10" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="995" cy="56" r="10" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="995" cy="88" r="10" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="995" cy="120" r="10" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="995" cy="152" r="10" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="995" cy="184" r="10" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="995" cy="216" r="10" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="995" cy="248" r="10" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="995" cy="280" r="10" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="995" cy="312" r="10" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="1110" cy="24" r="10" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="1110" cy="56" r="10" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="1110" cy="88" r="10" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="1110" cy="120" r="10" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="1110" cy="152" r="10" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="1110" cy="184" r="10" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="1110" cy="216" r="10" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="1110" cy="248" r="10" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="1110" cy="280" r="10" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="1110" cy="312" r="10" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="1225" cy="24" r="10" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="1225" cy="56" r="10" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="1225" cy="88" r="10" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="1225" cy="120" r="10" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="1225" cy="152" r="10" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="1225" cy="184" r="10" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="1225" cy="216" r="10" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="1225" cy="248" r="10" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="1225" cy="280" r="10" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="1225" cy="312" r="10" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="1340" cy="24" r="10" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="1340" cy="56" r="10" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="1340" cy="88" r="10" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="1340" cy="120" r="10" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="1340" cy="152" r="10" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="1340" cy="184" r="10" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="1340" cy="216" r="10" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="1340" cy="248" r="10" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="1340" cy="280" r="10" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="1340" cy="312" r="10" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="1455" cy="24" r="10" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="1455" cy="56" r="10" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="1455" cy="88" r="10" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="1455" cy="120" r="10" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="1455" cy="152" r="10" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="1455" cy="184" r="10" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="1455" cy="216" r="10" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="1455" cy="248" r="10" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="1455" cy="280" r="10" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="1455" cy="312" r="10" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="1570" cy="24" r="10" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="1570" cy="56" r="10" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="1570" cy="88" r="10" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="1570" cy="120" r="10" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="1570" cy="152" r="10" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="1570" cy="184" r="10" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="1570" cy="216" r="10" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="1570" cy="248" r="10" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="1570" cy="280" r="10" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="1570" cy="312" r="10" fill="#FFFFFF" fill-opacity="0.3"/></svg>
+<p class="lab" style="left:0px; top:62px; width:220px">Fable orchestrates</p>
+<p class="lab" style="left:270px; top:80px; width:220px">Opus plans</p>
+<p class="lab" style="left:528px; top:52px; width:220px">the plan</p>
+<p class="lab" style="left:270px; top:334px; width:220px">Haiku collects</p>
+<p class="lab" style="left:528px; top:346px; width:220px">memory</p>
+<p class="lab" style="left:960px; top:346px; width:520px">Sonnet builds, ten agents a round</p>
+</div>
+</section>
+<section id="flow" data-transition="fade">
+<div class="head"><h2>Four models, four jobs</h2></div>
+<div class="flow">
+<svg style="position:absolute; left:0; top:0" width="1664" height="640" viewBox="0 0 1664 640" aria-label="Fable hands the goal to Opus, Opus hands the plan to Sonnet, and checks after every round send the next ten units back to Sonnet. Fable also sends Haiku to collect; Haiku writes to memory; Opus and Sonnet read memory."><defs><marker id="ah" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#171A20" stroke="none"/></marker></defs><path d="M368 122 H424" stroke="#171A20" stroke-width="3" fill="none" marker-end="url(#ah)"/><path d="M800 122 H856" stroke="#171A20" stroke-width="3" fill="none" marker-end="url(#ah)"/><path d="M1232 122 H1288" stroke="#171A20" stroke-width="3" fill="none" marker-end="url(#ah)"/><path d="M184 244 V388" stroke="#171A20" stroke-width="3" fill="none" marker-end="url(#ah)"/><path d="M368 518 H424" stroke="#171A20" stroke-width="3" fill="none" marker-end="url(#ah)"/><path d="M616 396 V252" stroke="#171A20" stroke-width="3" fill="none" marker-end="url(#ah)"/><path d="M800 518 H1010 V252" stroke="#171A20" stroke-width="3" fill="none" marker-end="url(#ah)"/><path d="M1480 244 V320 H1130 V252" stroke="#171A20" stroke-width="3" fill="none" marker-end="url(#ah)"/></svg>
+<div class="box box-dark" style="left:0px; top:0px"><h3>Fable</h3><p class="small brole">Orchestrator</p><p class="small bdesc">Hears the goal. Picks the systems. Runs the loop.</p></div>
+<div class="box " style="left:432px; top:0px"><h3>Opus</h3><p class="small brole">Planner</p><p class="small bdesc">Writes the implementation plan and the prompt packs.</p></div>
+<div class="box " style="left:864px; top:0px"><h3>Sonnet</h3><p class="small brole">Builders</p><p class="small bdesc">Build every unit, with its tests. Ten at a time.</p></div>
+<div class="box " style="left:1296px; top:0px"><h3>Checks</h3><p class="small brole">After every round</p><p class="small bdesc">Green: the next ten. No units left: the audit.</p></div>
+<div class="box " style="left:0px; top:396px"><h3>Haiku</h3><p class="small brole">Collectors</p><p class="small bdesc">Fetch SDK docs, page structure and content from the web.</p></div>
+<div class="box box-mem" style="left:432px; top:396px"><h3>Memory</h3><p class="small brole">Notes on disk</p><p class="small bdesc">Kept between runs. Everyone reads it. Nobody searches twice.</p></div>
+<p class="edge" style="left:204px; top:296px; width:300px">sends collectors first</p>
+<p class="edge" style="left:636px; top:296px; width:200px">reads notes</p>
+<p class="edge" style="left:824px; top:470px; width:180px">reads notes</p>
+<p class="edge" style="left:1150px; top:332px; width:320px">the next ten units</p>
+</div>
+<p class="foot-l">CCGU workflow</p><div class="pg"></div>
+</section>
+<section id="systems" data-transition="fade">
+<div class="head"><h2>Three systems</h2></div>
+<p class="lead wide">The orchestrator hears the goal and opens the systems it needs. System 1 always runs first.</p>
+<div class="row fill"><div class="card"><p class="num">System 1</p><h3>Research</h3><p class="desc">Collect SDK docs, page structure and answers from the web. Store them as notes in memory.</p><div class="grow"></div><p class="small">Haiku</p><p class="mono">ccgu-system-1-research</p></div><div class="card"><p class="num">System 2</p><h3>Backend</h3><p class="desc">Opus writes the plan: data, API shapes, units. Sonnet builds it, ten at a time.</p><div class="grow"></div><p class="small">Opus, then Sonnet</p><p class="mono">ccgu-system-2-backend</p></div><div class="card"><p class="num">System 3</p><h3>Frontend</h3><p class="desc">Opus writes the design structure. Sonnet builds the screens. Fable writes the design system for an advanced site.</p><div class="grow"></div><p class="small">Opus, then Sonnet</p><p class="mono">ccgu-system-3-frontend</p></div></div>
+<p class="foot-l">CCGU workflow</p><div class="pg"></div>
+</section>
+<section id="files" class="ash" data-transition="fade">
+<div class="head"><h2>Where the skills live</h2></div>
+<div class="row gap-wide fill">
+<div class="card-w tree top"><p class="mono i0">CLAUDE.md</p><p class="mono i0">.claude/</p><p class="mono i1">skills/</p><p class="mono i2">ccgu/SKILL.md</p><p class="mono i2">ccgu-system-1-research/SKILL.md</p><p class="mono i2">ccgu-system-2-backend/SKILL.md</p><p class="mono i2">ccgu-system-3-frontend/SKILL.md</p><p class="mono i2">ccgu-prompts/SKILL.md</p><p class="mono i2">ccgu-audit-loop/SKILL.md</p><p class="mono i1">agents/</p><p class="mono i2">study · planner · worker-build · auditor</p><p class="mono i0">.ccgu/</p><p class="mono i1">sources.md · memory/ · packs/</p></div>
+<div class="col grow">
+<div class="def"><h3>CLAUDE.md</h3><p class="desc">Read at the start of every session. It says one thing: for multi-agent work, load ccgu.</p></div>
+<div class="def"><h3>ccgu</h3><p class="desc">The orchestrator. It opens the system skills the goal needs.</p></div>
+<div class="def"><h3>System skills</h3><p class="desc">One SKILL.md each, in Markdown. A skill is loaded only when it is used.</p></div>
+<div class="def"><h3>Agents</h3><p class="desc">One file per role. Each file fixes the model that role runs on.</p></div>
+</div>
+</div>
+<p class="foot-l">CCGU workflow</p><div class="pg"></div>
+</section>
+<section id="loop" class="dark" data-transition="fade">
+<div class="head"><h2>The loop: ten at a time</h2></div>
+<div class="row gap-wide fill">
+<div class="col w620">
+<div class="def"><h3>1. Take the next ten units</h3><p class="small on-dark">The ones whose dependencies are done. Shared files go in round 1.</p></div>
+<div class="def"><h3>2. Launch ten agents</h3><p class="small on-dark">One agent per unit, each with a prompt built from a template.</p></div>
+<div class="def"><h3>3. Read their results</h3><p class="small on-dark">Every agent returns the same five fields: done or blocked, and why.</p></div>
+<div class="def"><h3>4. Run the checks</h3><p class="small on-dark">Build, types, lint, tests. Then the next ten, until no units are left.</p></div>
+</div>
+<div class="waves">
+<svg width="875" height="500" viewBox="0 0 875 500" aria-label="Seven rounds drawn as seven columns of ten agents. Each round finishes and is checked before the next begins."><circle cx="62" cy="24" r="16" fill="#FFFFFF" fill-opacity="1"/><circle cx="62" cy="74" r="16" fill="#FFFFFF" fill-opacity="1"/><circle cx="62" cy="124" r="16" fill="#FFFFFF" fill-opacity="1"/><circle cx="62" cy="174" r="16" fill="#FFFFFF" fill-opacity="1"/><circle cx="62" cy="224" r="16" fill="#FFFFFF" fill-opacity="1"/><circle cx="62" cy="274" r="16" fill="#FFFFFF" fill-opacity="1"/><circle cx="62" cy="324" r="16" fill="#FFFFFF" fill-opacity="1"/><circle cx="62" cy="374" r="16" fill="#FFFFFF" fill-opacity="1"/><circle cx="62" cy="424" r="16" fill="#FFFFFF" fill-opacity="1"/><circle cx="62" cy="474" r="16" fill="#FFFFFF" fill-opacity="1"/><circle cx="187" cy="24" r="16" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="187" cy="74" r="16" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="187" cy="124" r="16" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="187" cy="174" r="16" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="187" cy="224" r="16" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="187" cy="274" r="16" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="187" cy="324" r="16" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="187" cy="374" r="16" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="187" cy="424" r="16" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="187" cy="474" r="16" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="312" cy="24" r="16" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="312" cy="74" r="16" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="312" cy="124" r="16" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="312" cy="174" r="16" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="312" cy="224" r="16" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="312" cy="274" r="16" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="312" cy="324" r="16" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="312" cy="374" r="16" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="312" cy="424" r="16" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="312" cy="474" r="16" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="437" cy="24" r="16" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="437" cy="74" r="16" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="437" cy="124" r="16" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="437" cy="174" r="16" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="437" cy="224" r="16" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="437" cy="274" r="16" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="437" cy="324" r="16" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="437" cy="374" r="16" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="437" cy="424" r="16" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="437" cy="474" r="16" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="562" cy="24" r="16" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="562" cy="74" r="16" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="562" cy="124" r="16" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="562" cy="174" r="16" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="562" cy="224" r="16" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="562" cy="274" r="16" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="562" cy="324" r="16" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="562" cy="374" r="16" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="562" cy="424" r="16" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="562" cy="474" r="16" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="687" cy="24" r="16" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="687" cy="74" r="16" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="687" cy="124" r="16" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="687" cy="174" r="16" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="687" cy="224" r="16" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="687" cy="274" r="16" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="687" cy="324" r="16" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="687" cy="374" r="16" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="687" cy="424" r="16" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="687" cy="474" r="16" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="812" cy="24" r="16" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="812" cy="74" r="16" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="812" cy="124" r="16" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="812" cy="174" r="16" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="812" cy="224" r="16" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="812" cy="274" r="16" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="812" cy="324" r="16" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="812" cy="374" r="16" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="812" cy="424" r="16" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="812" cy="474" r="16" fill="#FFFFFF" fill-opacity="0.3"/></svg>
+<div class="round-labs"><p class="small on-dark">round 1</p><p class="small on-dark">round 2</p><p class="small on-dark">round 3</p><p class="small on-dark">round 4</p><p class="small on-dark">round 5</p><p class="small on-dark">round 6</p><p class="small on-dark">round 7</p></div>
+</div>
+</div>
+<p class="foot-l long">Claude Code runs 16 workflow agents at once by default. One setting lowers the cap to 10.</p>
+</section>
+<section id="owners" data-transition="fade">
+<div class="head"><p class="eye">Example: an orders feature, one round</p><h2>Seventy agents, no merge conflicts</h2></div>
+<div class="flow short-flow">
+<svg style="position:absolute; left:0; top:0" width="1664" height="430" viewBox="0 0 1664 430" aria-label="Four agents each read the frozen contract files. Each agent edits only its own two files."><defs><marker id="ao" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#171A20" stroke="none"/></marker></defs><path d="M190 110 V192" stroke="#171A20" stroke-width="3" fill="none" marker-end="url(#ao)"/><path d="M618 110 V192" stroke="#171A20" stroke-width="3" fill="none" marker-end="url(#ao)"/><path d="M1046 110 V192" stroke="#171A20" stroke-width="3" fill="none" marker-end="url(#ao)"/><path d="M1474 110 V192" stroke="#171A20" stroke-width="3" fill="none" marker-end="url(#ao)"/></svg>
+<div class="cbox"><div class="def"><h3>Contracts</h3><p class="small brole">Built in round 1. Checked. Then frozen.</p></div><p class="mono">types/order.ts · api/schema.ts</p></div>
+<div class="obox" style="left:0px; top:200px"><p class="small brole">Agent b02.1 owns</p><h3>Create order</h3><p class="mono">orders/create.ts</p><p class="mono">orders/create.test.ts</p></div><div class="obox" style="left:428px; top:200px"><p class="small brole">Agent b02.2 owns</p><h3>List orders</h3><p class="mono">orders/list.ts</p><p class="mono">orders/list.test.ts</p></div><div class="obox" style="left:856px; top:200px"><p class="small brole">Agent b02.3 owns</p><h3>Cancel order</h3><p class="mono">orders/cancel.ts</p><p class="mono">orders/cancel.test.ts</p></div><div class="obox" style="left:1284px; top:200px"><p class="small brole">Agent b02.4 owns</p><h3>Order emails</h3><p class="mono">emails/order.ts</p><p class="mono">emails/order.test.ts</p></div>
+<p class="edge" style="left:642px; top:136px; width:380px">every agent reads, nobody edits</p>
+</div>
+<p class="lead wide">One file has one owner, so two agents never write the same file. They agree on shapes through the frozen contracts, without talking. An agent that needs someone else’s file reports blocked and leaves it alone.</p>
+<p class="foot-l">CCGU workflow</p><div class="pg"></div>
+</section>
+<section id="sys1" data-transition="fade">
+<div class="head"><p class="eye">Haiku collects</p><h2>System 1: Research</h2></div>
+<div class="row fill"><div class="card"><p class="num">1</p><h3>Collect</h3><p class="desc">One small agent per source: an SDK’s docs, a site’s structure, one open question.</p><div class="grow"></div><p class="small">Haiku, ten at a time</p></div><div class="card"><p class="num">2</p><h3>Remember</h3><p class="desc">Each writes a short note: version, setup and the calls we need, or a page’s sections and layout.</p><div class="grow"></div><p class="small">.ccgu/memory/</p></div><div class="card"><p class="num">3</p><h3>Reuse</h3><p class="desc">Planners and builders read the notes, not the web. A note stays fresh for 30 days.</p><div class="grow"></div><p class="small">Opus and Sonnet read</p></div></div>
+<div class="col tight">
+<p class="lead wide">Backend: BackendFoundry · [SDK 2] · [SDK 3]. Frontend: MotionFoundry · Open Design · getdesign.md · Cursor · Linear · YC-style sites.</p>
+<p class="small">From a site, patterns are studied: a section order, a layout, a motion. Logos, copy and brand assets are left where they are.</p>
+</div>
+<p class="foot-l">CCGU workflow</p><div class="pg"></div>
+</section>
+<section id="sys2" data-transition="fade">
+<div class="head"><p class="eye">Opus plans, Sonnet builds</p><h2>System 2: Backend</h2></div>
+<div class="row fill"><div class="card"><p class="num">1</p><h3>Plan</h3><p class="desc">One planner reads the notes and the code, and writes the implementation plan: data, API shapes, units, commands.</p><div class="grow"></div><p class="small">Opus</p></div><div class="card"><p class="num">2</p><h3>Contracts first</h3><p class="desc">Round 1 builds the shared files: schema, types, API shapes. They are checked, then frozen.</p><div class="grow"></div><p class="small">Sonnet</p></div><div class="card"><p class="num">3</p><h3>Build</h3><p class="desc">Then ten builders a round, each on one unit with its tests, until no units are left.</p><div class="grow"></div><p class="small">Sonnet</p></div></div>
+<p class="lead wide">The frozen API shapes are what System 3 builds against.</p>
+<p class="foot-l">CCGU workflow</p><div class="pg"></div>
+</section>
+<section id="sys3" data-transition="fade">
+<div class="head"><p class="eye">Opus plans, Sonnet builds</p><h2>System 3: Frontend</h2></div>
+<div class="row fill"><div class="card"><p class="num">1</p><h3>Structure</h3><p class="desc">One planner turns the notes into a design structure: screens, sections, components, states.</p><div class="grow"></div><p class="small">Opus</p></div><div class="card"><p class="num">2</p><h3>Design system</h3><p class="desc">For an advanced site, the top model writes one design system file. Every builder works from it.</p><div class="grow"></div><p class="small">Fable</p></div><div class="card"><p class="num">3</p><h3>Build</h3><p class="desc">Shared pieces first, then the screens, ten builders a round.</p><div class="grow"></div><p class="small">Sonnet</p></div></div>
+<p class="lead wide">Inside an existing product, step 2 is skipped: the repo’s own design system is the rule.</p>
+<p class="foot-l">CCGU workflow</p><div class="pg"></div>
+</section>
+<section id="frame" data-transition="fade">
+<div class="head"><h2>How a prompt is framed</h2></div>
+<div class="grid3t"><p class="th">Line</p><p class="th">What it says</p><p class="th">Where it lives</p><p class="td ink">Role</p><p class="td">Who the agent is for this job</p><p class="td">Agent file</p><p class="td ink">Read</p><p class="td">The files to read first, as paths</p><p class="td">Pack</p><p class="td ink">Own</p><p class="td">The only files it may edit</p><p class="td">Unit prompt</p><p class="td ink">Do</p><p class="td">The change, in one to three sentences</p><p class="td">Unit prompt</p><p class="td ink">Done when</p><p class="td">The command that proves it</p><p class="td">Unit prompt</p><p class="td ink">Return</p><p class="td">The result JSON, nothing else</p><p class="td">Agent file</p><p class="td ink">Stop if</p><p class="td">When to report blocked instead of guessing</p><p class="td">Agent file</p></div>
+<p class="lead wide">What never changes sits in the agent file, where it can be cached. A unit prompt carries only what is new: a pointer to its pack and three lines.</p>
+<p class="foot-l">CCGU workflow</p><div class="pg"></div>
+</section>
+<section id="template" data-transition="fade">
+<div class="head"><h2>From template to prompt</h2></div>
+<div class="row fill">
+<div class="card"><p class="small">Template B3 · build unit</p><div class="kv"><p class="small">Unit</p><p class="mono slot">&lt;id&gt; · &lt;title&gt;</p><p class="small">Read</p><p class="mono slot">&lt;pack file&gt;: Context, Unit &lt;id&gt;</p><p class="small">Own</p><p class="mono slot">&lt;files&gt;, nothing else</p><p class="small">Do</p><p class="mono slot">&lt;1 to 3 sentences&gt;. Tests first.</p><p class="small">Done when</p><p class="mono slot">&lt;command&gt; passes</p><p class="small">Return</p><p class="mono slot">the result JSON</p></div></div>
+<div class="card"><p class="small ink">Filled for unit f07.1</p><div class="kv"><p class="small">Unit</p><p class="mono">f07.1 · profile form</p><p class="small">Read</p><p class="mono">f07-settings.md: Context, Unit f07.1</p><p class="small">Own</p><p class="mono">Profile.tsx, Profile.test.tsx</p><p class="small">Do</p><p class="mono">Build the form. Tests first.</p><p class="small">Done when</p><p class="mono">pnpm test Profile.test.tsx passes</p><p class="small">Return</p><p class="mono">the result JSON</p></div></div>
+</div>
+<p class="lead wide">The planner fills the slots from the plan. Nobody writes a prompt from scratch. Sixteen templates cover every agent.</p>
+<p class="foot-l">CCGU workflow</p><div class="pg"></div>
+</section>
+<section id="sizing" data-transition="fade">
+<div class="head"><h2>How many agents to launch</h2></div>
+<p class="lead wide">Count the work units in the plans. Launch that many agents, ten a round. You approve the count before anything is built.</p>
+<div class="row sizes"><div class="size"><div class="track"><div class="bar-none"></div></div><h3>No run</h3><p class="small ink">1 to 5 units</p><p class="small">Work in the session</p></div><div class="size"><div class="track"><div class="bar" style="height:80px"></div></div><h3>Up to 20</h3><p class="small ink">6 to 20 units</p><p class="small">2 rounds</p></div><div class="size"><div class="track"><div class="bar" style="height:120px"></div></div><h3>About 30</h3><p class="small ink">21 to 35 units</p><p class="small">3 or 4 rounds</p></div><div class="size"><div class="track"><div class="bar" style="height:200px"></div></div><h3>About 50</h3><p class="small ink">36 to 55 units</p><p class="small">5 or 6 rounds</p></div><div class="size"><div class="track"><div class="bar" style="height:280px"></div></div><h3>Up to 70</h3><p class="small ink">56 to 70 units</p><p class="small">7 rounds</p></div><div class="size"><div class="track"><div class="bar-ghost" style="height:264px"></div><div class="bar-ghost" style="height:264px"></div></div><h3>Two runs</h3><p class="small ink">More than 70 units</p><p class="small">Audit the first, then plan the second</p></div></div>
+<p class="foot-l">CCGU workflow</p><div class="pg"></div>
+</section>
+<section id="audit" data-transition="fade">
+<div class="head"><p class="eye">After the last round</p><h2>Audit loop: check, audit, fix</h2></div>
+<div class="row fill"><div class="card"><p class="num">1</p><h3>Check</h3><p class="desc">Build, type check, lint, tests. A small agent runs them and returns only the failures.</p><div class="grow"></div><p class="small">Haiku</p></div><div class="card"><p class="num">2</p><h3>Audit</h3><p class="desc">One read-only auditor per pack reads the diff: correct, contract, safe, consistent, proven.</p><div class="grow"></div><p class="small">Sonnet, Opus on risky packs</p></div><div class="card"><p class="num">3</p><h3>Fix</h3><p class="desc">One fixer per failure or serious finding. It owns only the file named in it.</p><div class="grow"></div><p class="small">Sonnet</p></div></div>
+<p class="lead wide">Then again, on the packs a fix touched. The loop stops when the run is clean, after three rounds, or when a round fixes nothing. One handoff file follows.</p>
+<p class="foot-l">CCGU workflow</p><div class="pg"></div>
+</section>
+<section id="weights" data-transition="fade">
+<div class="head"><h2>What a token weighs on each model</h2></div>
+<div class="row gap-wide fill">
+<div class="col w620">
+<p class="lead">A token is not one price. On Sonnet it weighs 20 Haiku tokens. On Fable it weighs 80.</p>
+<p class="lead">So each job goes to the lightest model that can do it well.</p>
+</div>
+<div class="row sizes grow"><div class="size"><p class="val">1×</p><div class="track short"><div class="bar" style="height:4px"></div></div><h3>Haiku</h3><p class="small">collectors</p></div><div class="size"><p class="val">20×</p><div class="track short"><div class="bar" style="height:80px"></div></div><h3>Sonnet</h3><p class="small">builders, auditors</p></div><div class="size"><p class="val">40×</p><div class="track short"><div class="bar" style="height:160px"></div></div><h3>Opus</h3><p class="small">planners</p></div><div class="size"><p class="val">80×</p><div class="track short"><div class="bar" style="height:320px"></div></div><h3>Fable</h3><p class="small">the orchestrator</p></div></div>
+</div>
+<p class="foot-l long">Weights are list-price ratios from Anthropic’s pricing page, November 2026, before caching. Haiku at prompts up to 100,000 tokens.</p><div class="pg"></div>
+</section>
+<section id="compare" data-transition="fade">
+<div class="head"><p class="eye">Measured on my run</p><h2>One run of 70 agents, in tokens</h2></div>
+<div class="grid3c"><p class="th">What</p><p class="th">Tokens used</p><p class="th">Weighs like this many Fable tokens</p><p class="td big">The initial flow: orchestrator, research, planning</p><p class="td big ink">7M</p><div class="td barcell"><div class="hbar" style="width:210px"></div><p class="figure-s">up to 7M</p></div><p class="td big">Build and audit, on Sonnet</p><p class="td big ink">9M</p><div class="td barcell"><div class="hbar" style="width:68px"></div><p class="figure-s">2.25M</p></div><p class="td big">My run, in total</p><p class="td big ink">16M</p><div class="td barcell"><div class="hbar blue-bg" style="width:278px"></div><p class="figure-s blue">up to 9.25M</p></div><p class="td big">The same 16M tokens, all on Fable</p><p class="td big ink">16M</p><div class="td barcell"><div class="hbar" style="width:480px"></div><p class="figure-s">16M</p></div></div>
+<p class="lead wide">The run used 16 million tokens. Because the building ran on Sonnet, it weighed at most 9.25M Fable tokens: at least 42% lighter than doing all of it on Fable.</p>
+<p class="foot-l long">7M and 16M are from one run. Counting the whole initial flow as Fable overstates my figure, so the real one is lower.</p><div class="pg"></div>
+</section>
+<section id="habits" class="ash" data-transition="fade">
+<div class="head"><h2>How the workflow saves tokens</h2></div>
+<div class="grid3 fill"><div class="card-w"><h3>Collect once</h3><p class="desc">Haiku reads each SDK or site once and saves a note. Later runs start from memory.</p></div><div class="card-w"><h3>Plan once</h3><p class="desc">One Opus planner per system writes the plan. Builders do not plan again.</p></div><div class="card-w"><h3>Right model per job</h3><p class="desc">Fable orchestrates, Opus plans, Sonnet builds, Haiku collects.</p></div><div class="card-w"><h3>Short prompts</h3><p class="desc">A unit prompt points to its pack. It does not paste the plan.</p></div><div class="card-w"><h3>Ten at a time</h3><p class="desc">A bad round is caught after ten agents, before the next sixty start.</p></div><div class="card-w"><h3>One owner per file</h3><p class="desc">No two agents edit the same file, so nothing is done twice.</p></div></div>
+<p class="foot-l">CCGU workflow</p><div class="pg"></div>
+</section>
+<section id="start" data-transition="fade">
+<div class="head"><h2>Start here</h2></div>
+<div class="row fill"><div class="card"><p class="num">1</p><h3>Copy the files</h3><p class="desc">CLAUDE.md, the .claude folder and the .ccgu folder, from the GitHub repo.</p></div><div class="card"><p class="num">2</p><h3>Set it up</h3><p class="desc">One setting: ten agents at a time. Then list your SDKs and sites.</p></div><div class="card"><p class="num">3</p><h3>Type one sentence</h3><p class="desc">Run CCGU for: your goal. Done when: your checks.</p></div><div class="card"><p class="num">4</p><h3>Read the launch card</h3><p class="desc">Approve the agent count before anything is built.</p></div></div>
+<p class="lead wide">Every skill, as Markdown, is on GitHub: <a href="https://github.com/fde2-Nitin/CCGU-Workflow">github.com/fde2-Nitin/CCGU-Workflow</a></p>
+<p class="foot-l">CCGU workflow</p><div class="pg"></div>
+</section>
+<section id="rules" class="dark center">
+<p class="eye">Ten at a time</p>
+<p class="say">Fable orchestrates.</p>
+<p class="say">Opus plans.</p>
+<p class="say">Sonnet builds.</p>
+<p class="say">Haiku remembers.</p>
+</section>
+
+<script>
+(function () {
+  function fit() { var s = document.documentElement.clientWidth / 1920; document.body.style.transform = 'scale(' + s + ')'; document.documentElement.style.height = (document.body.scrollHeight * s) + 'px'; document.documentElement.style.overflowX = 'hidden'; }
+  window.addEventListener('resize', fit); fit();
+})();
+</script>
+</body></html>

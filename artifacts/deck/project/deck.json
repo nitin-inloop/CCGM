@@ -1,0 +1,69 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-18T18:24:00Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Claude Chasing Greatness for Us: the CCGU workflow",
+ "order": [
+  "cover",
+  "flow",
+  "systems",
+  "files",
+  "loop",
+  "owners",
+  "sys1",
+  "sys2",
+  "sys3",
+  "frame",
+  "template",
+  "sizing",
+  "audit",
+  "weights",
+  "compare",
+  "habits",
+  "start",
+  "rules"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s1": {
+   "description": "Who does what: four models, three systems, where the skills live, and the loop of ten agents.",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Each system in three steps: research, backend, frontend.",
+   "start": "sys1"
+  },
+  "s3": {
+   "description": "How prompts are framed, how the run is sized, and how it is audited.",
+   "start": "frame"
+  },
+  "s4": {
+   "description": "What tokens weigh on each model and how the workflow spends fewer.",
+   "start": "weights"
+  },
+  "s5": {
+   "description": "How to start, and the rule to remember.",
+   "start": "start"
+  }
+ },
+ "faces": {
+  "hanken-grotesk": {
+   "family": "Hanken Grotesk",
+   "href": "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+  }
+ },
+ "designSystems": []
+}

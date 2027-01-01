@@ -1,0 +1,11 @@
+<section id="owners" data-transition="fade">
+<div class="head"><p class="eye">Example: an orders feature, one round</p><h2>Seventy agents, no merge conflicts</h2></div>
+<div class="flow short-flow">
+<svg style="position:absolute; left:0; top:0" width="1664" height="430" viewBox="0 0 1664 430" aria-label="Four agents each read the frozen contract files. Each agent edits only its own two files."><defs><marker id="ao" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#171A20" stroke="none"/></marker></defs><path d="M190 110 V192" stroke="#171A20" stroke-width="3" fill="none" marker-end="url(#ao)"/><path d="M618 110 V192" stroke="#171A20" stroke-width="3" fill="none" marker-end="url(#ao)"/><path d="M1046 110 V192" stroke="#171A20" stroke-width="3" fill="none" marker-end="url(#ao)"/><path d="M1474 110 V192" stroke="#171A20" stroke-width="3" fill="none" marker-end="url(#ao)"/></svg>
+<div class="cbox"><div class="def"><h3>Contracts</h3><p class="small brole">Built in round 1. Checked. Then frozen.</p></div><p class="mono">types/order.ts · api/schema.ts</p></div>
+<div class="obox" style="left:0px; top:200px"><p class="small brole">Agent b02.1 owns</p><h3>Create order</h3><p class="mono">orders/create.ts</p><p class="mono">orders/create.test.ts</p></div><div class="obox" style="left:428px; top:200px"><p class="small brole">Agent b02.2 owns</p><h3>List orders</h3><p class="mono">orders/list.ts</p><p class="mono">orders/list.test.ts</p></div><div class="obox" style="left:856px; top:200px"><p class="small brole">Agent b02.3 owns</p><h3>Cancel order</h3><p class="mono">orders/cancel.ts</p><p class="mono">orders/cancel.test.ts</p></div><div class="obox" style="left:1284px; top:200px"><p class="small brole">Agent b02.4 owns</p><h3>Order emails</h3><p class="mono">emails/order.ts</p><p class="mono">emails/order.test.ts</p></div>
+<p class="edge" style="left:642px; top:136px; width:380px">every agent reads, nobody edits</p>
+</div>
+<p class="lead wide">One file has one owner, so two agents never write the same file. They agree on shapes through the frozen contracts, without talking. An agent that needs someone else’s file reports blocked and leaves it alone.</p>
+<p class="foot-l">CCGU workflow</p><div class="pg"></div>
+</section>

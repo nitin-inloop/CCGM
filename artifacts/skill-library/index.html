@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCGU skill library</title>
+<meta name="description" content="Every file the CCGU workflow needs, as Markdown you can copy: six skills, six agents, the CLAUDE.md block, and twelve skills copied from ECC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  /* layout: one dark band holding the formation drawing, then a two-column library:
+     a sticky file list on the left, one file's doc on the right */
+  color-scheme: light;
+  --white: #FFFFFF;        /* canvas */
+  --ash: #F4F4F4;          /* alternate surface, code, secondary button */
+  --carbon: #171A20;       /* headings, dark band */
+  --graphite: #393C41;     /* body text */
+  --pewter: #5C5E62;       /* tertiary text, links in lists */
+  --fog: #8E8E8E;          /* placeholders, disabled */
+  --cloud: #EEEEEE;        /* dividers */
+  --silver: #D0D1D2;       /* text on the dark band */
+  --blue: #3E6AE1;         /* primary action, nothing else */
+  --blue-press: #3457B1;
+  --sans: "Hanken Grotesk", -apple-system, "Segoe UI", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.5, 0, 0, 0.75);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--white); color: var(--graphite); font: 400 14px/20px var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+h1, h2, h3, p, ul { margin: 0; }
+:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--carbon); border-radius: 4px; }
+.band :focus-visible { box-shadow: inset 0 0 0 2px var(--white); }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 10; height: 56px; display: flex; align-items: center; gap: 16px; padding: 0 48px;
+  background: rgba(255, 255, 255, 0.75); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  color: var(--carbon); transition: background-color 0.33s, color 0.33s; }
+.nav.over { background: rgba(255, 255, 255, 0); -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--white); }
+.mark { font: 500 17px/20px var(--sans); letter-spacing: 0.42em; text-decoration: none; padding: 4px 0; margin-right: auto; flex: 1; }
+.nav-links { display: flex; gap: 4px; }
+.nav-links a, .nav-out { font: 500 14px/16.8px var(--sans); text-decoration: none; padding: 4px 16px; min-height: 32px; display: inline-flex; align-items: center; border-radius: 4px;
+  transition: color 0.33s, background-color 0.33s; }
+.nav-links a:hover, .nav-out:hover { background: rgba(0, 0, 0, 0.05); }
+.nav.over .nav-links a:hover, .nav.over .nav-out:hover { background: rgba(255, 255, 255, 0.12); }
+.nav-right { flex: 1; display: flex; justify-content: flex-end; }
+
+/* dark band */
+.band { background: var(--carbon); color: var(--white); margin-top: -56px; padding: 136px 48px 72px; text-align: center; }
+.band h1 { font: 500 40px/48px var(--sans); text-wrap: balance; }
+.band .sub { color: var(--silver); margin-top: 8px; font-size: 14px; line-height: 20px; }
+.cta { display: flex; justify-content: center; gap: 24px; margin-top: 32px; flex-wrap: wrap; }
+.btn { font: 500 14px/16.8px var(--sans); min-height: 40px; min-width: 200px; padding: 4px 24px; display: inline-flex; align-items: center; justify-content: center;
+  border: 3px solid transparent; border-radius: 4px; text-decoration: none; cursor: pointer;
+  transition: border-color 0.33s, background-color 0.33s, color 0.33s, box-shadow 0.25s; }
+.btn.primary { background: var(--blue); color: var(--white); }
+.btn.primary:hover { background: var(--blue-press); }
+.btn.second { background: var(--ash); color: var(--graphite); }
+.btn.second:hover { background: var(--cloud); }
+.band .btn.second { background: var(--white); }
+.band .btn.second:hover { background: var(--ash); }
+.btn[disabled] { color: var(--fog); background: var(--ash); cursor: default; }
+.btn:focus-visible { box-shadow: inset 0 0 0 2px var(--carbon); }
+.band .btn.primary:focus-visible { box-shadow: inset 0 0 0 2px var(--white); }
+.drawing { margin: 64px auto 0; max-width: 1104px; overflow-x: auto; }
+.formation { display: block; width: 100%; min-width: 720px; height: auto; font-family: var(--sans); }
+
+/* library */
+.lib { max-width: 1383px; margin: 0 auto; padding: 72px 48px 120px; display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 72px; align-items: start; }
+.side { position: sticky; top: 80px; max-height: calc(100vh - 104px); overflow-y: auto; display: flex; flex-direction: column; gap: 32px; padding-right: 8px; }
+.grp h2 { font: 500 17px/20px var(--sans); color: var(--carbon); display: flex; gap: 8px; align-items: baseline; }
+.grp h2 span { font: 400 14px/20px var(--sans); color: var(--fog); font-variant-numeric: tabular-nums; }
+.grp-note { color: var(--pewter); margin-top: 4px; }
+.grp ul { list-style: none; padding: 0; margin-top: 12px; display: flex; flex-direction: column; gap: 2px; }
+.grp a { display: block; padding: 6px 12px; margin-left: -12px; border-radius: 4px; color: var(--pewter); text-decoration: none; overflow-wrap: anywhere;
+  transition: color 0.33s, background-color 0.33s; }
+.grp a:hover { color: var(--carbon); background: var(--ash); }
+.grp a[aria-current="true"] { color: var(--carbon); font-weight: 500; background: var(--ash); }
+.pick { display: none; }
+
+.view { min-width: 0; scroll-margin-top: 80px; }
+.head { max-width: 760px; }
+.kind { color: var(--pewter); }
+.head h1 { font: 500 28px/36px var(--sans); color: var(--carbon); margin-top: 8px; overflow-wrap: anywhere; }
+.summary { font: 400 17px/26px var(--sans); color: var(--graphite); margin-top: 12px; }
+.where { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; color: var(--pewter); }
+.where code { font: 400 13px/20px var(--mono); color: var(--carbon); background: var(--ash); padding: 2px 8px; border-radius: 4px; overflow-wrap: anywhere; }
+.where a { color: var(--pewter); text-decoration: none; box-shadow: 0 1px 0 0 var(--silver); transition: box-shadow 0.33s var(--ease), color 0.33s; }
+.where a:hover { color: var(--carbon); box-shadow: 0 1px 0 0 var(--carbon); }
+.origin { margin-top: 12px; color: var(--pewter); max-width: 64ch; }
+.acts { display: flex; gap: 16px; margin-top: 28px; flex-wrap: wrap; align-items: center; }
+.said { color: var(--pewter); }
+.said:empty { display: none; }
+.manual { margin-top: 16px; max-width: 760px; }
+.manual p { color: var(--carbon); margin-bottom: 8px; }
+.manual textarea { width: 100%; height: 200px; font: 400 13px/20px var(--mono); color: var(--carbon); background: var(--ash); border: 0; border-radius: 4px; padding: 16px; resize: vertical; }
+.tabs { display: flex; gap: 4px; margin: 40px 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--cloud); max-width: 860px; }
+.tab { font: 500 14px/16.8px var(--sans); color: var(--pewter); background: transparent; border: 0; border-radius: 4px; padding: 4px 16px; min-height: 32px; cursor: pointer;
+  transition: color 0.33s, background-color 0.33s; }
+.tab:hover { color: var(--carbon); background: var(--ash); }
+.tab[aria-pressed="true"] { color: var(--carbon); background: var(--ash); }
+.raw { max-width: 860px; margin: 0; background: var(--ash); border-radius: 4px; padding: 24px 28px; overflow-x: auto; }
+.raw code { font: 400 13px/21px var(--mono); color: var(--carbon); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* a file, rendered */
+.doc { max-width: 760px; font-size: 15px; line-height: 24px; color: var(--graphite); padding-top: 8px; }
+.doc > * { margin-top: 16px; }
+.doc h1 { font: 500 22px/28px var(--sans); color: var(--carbon); margin-top: 40px; text-wrap: balance; }
+.doc h2 { font: 500 17px/24px var(--sans); color: var(--carbon); margin-top: 40px; }
+.doc h3 { font: 500 15px/24px var(--sans); color: var(--carbon); margin-top: 32px; }
+.doc h4, .doc h5 { font: 500 14px/20px var(--sans); color: var(--carbon); margin-top: 24px; }
+.doc ul, .doc ol { padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.doc li > ul, .doc li > ol { margin-top: 6px; }
+.doc li > p + p, .doc li > pre { margin-top: 8px; }
+.doc strong, .doc b, .doc th { font-weight: 500; color: var(--carbon); }
+.doc a { color: var(--carbon); text-decoration: none; box-shadow: 0 1px 0 0 var(--silver); transition: box-shadow 0.33s var(--ease); overflow-wrap: anywhere; }
+.doc a:hover { box-shadow: 0 1px 0 0 var(--carbon); }
+.doc code { font: 400 13px/20px var(--mono); color: var(--carbon); background: var(--ash); padding: 2px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+.doc pre { background: var(--ash); border-radius: 4px; padding: 20px 24px; overflow-x: auto; }
+.doc pre code { background: none; padding: 0; white-space: pre; overflow-wrap: normal; }
+.doc blockquote { margin: 16px 0 0; padding: 16px 24px; background: var(--ash); border-radius: 4px; color: var(--pewter); }
+.doc blockquote > * + * { margin-top: 12px; }
+.doc hr { height: 1px; background: var(--cloud); border: 0; margin-top: 40px; }
+.doc .tbl { overflow-x: auto; }
+.doc table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 20px; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 12px 24px 12px 0; border-bottom: 1px solid var(--cloud); }
+.doc th:last-child, .doc td:last-child { padding-right: 0; }
+.fm-label { color: var(--pewter); font-size: 14px; line-height: 20px; margin-top: 32px !important; }
+.doc pre.fm { margin-top: 8px; }
+.doc pre.fm code { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.foot { background: var(--ash); padding: 40px 48px; color: var(--pewter); }
+.foot p { max-width: 80ch; margin: 0 auto; text-align: center; }
+.foot a { color: var(--graphite); text-decoration: none; box-shadow: 0 1px 0 0 var(--silver); }
+
+@media (max-width: 1023px) {
+  .lib { grid-template-columns: 220px minmax(0, 1fr); gap: 40px; padding: 56px 32px 96px; }
+  .nav { padding: 0 32px; }
+  .band { padding-left: 32px; padding-right: 32px; }
+}
+@media (max-width: 767px) {
+  .nav { padding: 0 16px; }
+  .nav-links { display: none; }
+  .mark { flex: 0 1 auto; }
+  .band { padding: 112px 16px 56px; }
+  .band h1 { font-size: 28px; line-height: 36px; }
+  .cta { flex-direction: column; align-items: stretch; gap: 12px; }
+  .drawing { margin-top: 48px; }
+  .lib { display: block; padding: 32px 16px 72px; }
+  .side { display: none; }
+  .pick { display: block; margin-bottom: 32px; }
+  .pick label { display: block; color: var(--pewter); margin-bottom: 8px; }
+  .pick select { width: 100%; min-height: 44px; font: 500 14px/20px var(--sans); color: var(--carbon); background: var(--ash); border: 0; border-radius: 4px; padding: 0 12px; }
+  .acts .btn { flex: 1 1 100%; }
+  .foot { padding: 32px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav over" id="nav" aria-label="Sections">
+  <a class="mark" href="#ccgu" aria-label="CCGU skill library, home">ccgu</a>
+  <div class="nav-links">
+    <a href="#ccgu">Skills</a>
+    <a href="#ccgu-system-1-research">Systems</a>
+    <a href="#study">Agents</a>
+    <a href="#ecc-plan">From ECC</a>
+    <a href="#setup">Setup</a>
+    <a href="https://github.com/fde2-Nitin/CCGU-Workflow" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <div class="nav-right"><a class="nav-out" href="https://claude.ai/artifact/GhEJTfyNMAYiQMwhBtr8Vh" target="_blank" rel="noopener">How the workflow works</a></div>
+</nav>
+
+<header class="band" id="band">
+  <h1>CCGU skill library</h1>
+  <p class="sub">Claude Chasing Greatness for Us. Every skill and agent as Markdown: copy them into a repo and any session can run the workflow.</p>
+  <div class="cta">
+    <a class="btn primary" href="#ccgu">Open the master skill</a>
+    <a class="btn second" href="https://github.com/fde2-Nitin/CCGU-Workflow" target="_blank" rel="noopener">Open the GitHub repo</a>
+  </div>
+  <div class="drawing"><svg class="formation" viewBox="0 0 1200 304" role="img" aria-label="Fable orchestrates and hands the goal to Opus, which writes the plan. Sonnet builds from the plan in rounds of ten agents. Haiku collects from the web into memory, which the plan reads."><path d="M98 110 H206" stroke="#5C5E62" stroke-width="1.5" fill="none"/><path d="M254 110 H372" stroke="#5C5E62" stroke-width="1.5" fill="none"/><path d="M428 110 H520" stroke="#5C5E62" stroke-width="1.5" fill="none"/><path d="M70 138 V226 H206" stroke="#5C5E62" stroke-width="1.5" fill="none"/><path d="M254 226 H372" stroke="#5C5E62" stroke-width="1.5" fill="none"/><path d="M400 208 V146" stroke="#5C5E62" stroke-width="1.5" fill="none"/><circle cx="70" cy="110" r="28" fill="#FFFFFF"/><circle cx="230" cy="110" r="20" fill="#FFFFFF"/><rect x="372" y="74" width="56" height="72" rx="4" fill="#171A20" stroke="#FFFFFF" stroke-width="1.5"/><rect x="384" y="92" width="32" height="3" fill="#FFFFFF"/><rect x="384" y="106" width="32" height="3" fill="#FFFFFF"/><rect x="384" y="120" width="20" height="3" fill="#FFFFFF"/><circle cx="216" cy="226" r="5" fill="#FFFFFF"/><circle cx="230" cy="226" r="5" fill="#FFFFFF"/><circle cx="244" cy="226" r="5" fill="#FFFFFF"/><rect x="372" y="208" width="56" height="36" rx="4" fill="#D0D1D2"/><circle cx="560" cy="20" r="7" fill="#FFFFFF" fill-opacity="1"/><circle cx="560" cy="44" r="7" fill="#FFFFFF" fill-opacity="1"/><circle cx="560" cy="68" r="7" fill="#FFFFFF" fill-opacity="1"/><circle cx="560" cy="92" r="7" fill="#FFFFFF" fill-opacity="1"/><circle cx="560" cy="116" r="7" fill="#FFFFFF" fill-opacity="1"/><circle cx="560" cy="140" r="7" fill="#FFFFFF" fill-opacity="1"/><circle cx="560" cy="164" r="7" fill="#FFFFFF" fill-opacity="1"/><circle cx="560" cy="188" r="7" fill="#FFFFFF" fill-opacity="1"/><circle cx="560" cy="212" r="7" fill="#FFFFFF" fill-opacity="1"/><circle cx="560" cy="236" r="7" fill="#FFFFFF" fill-opacity="1"/><circle cx="650" cy="20" r="7" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="650" cy="44" r="7" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="650" cy="68" r="7" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="650" cy="92" r="7" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="650" cy="116" r="7" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="650" cy="140" r="7" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="650" cy="164" r="7" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="650" cy="188" r="7" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="650" cy="212" r="7" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="650" cy="236" r="7" fill="#FFFFFF" fill-opacity="0.86"/><circle cx="740" cy="20" r="7" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="740" cy="44" r="7" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="740" cy="68" r="7" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="740" cy="92" r="7" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="740" cy="116" r="7" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="740" cy="140" r="7" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="740" cy="164" r="7" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="740" cy="188" r="7" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="740" cy="212" r="7" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="740" cy="236" r="7" fill="#FFFFFF" fill-opacity="0.74"/><circle cx="830" cy="20" r="7" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="830" cy="44" r="7" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="830" cy="68" r="7" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="830" cy="92" r="7" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="830" cy="116" r="7" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="830" cy="140" r="7" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="830" cy="164" r="7" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="830" cy="188" r="7" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="830" cy="212" r="7" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="830" cy="236" r="7" fill="#FFFFFF" fill-opacity="0.62"/><circle cx="920" cy="20" r="7" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="920" cy="44" r="7" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="920" cy="68" r="7" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="920" cy="92" r="7" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="920" cy="116" r="7" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="920" cy="140" r="7" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="920" cy="164" r="7" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="920" cy="188" r="7" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="920" cy="212" r="7" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="920" cy="236" r="7" fill="#FFFFFF" fill-opacity="0.5"/><circle cx="1010" cy="20" r="7" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="1010" cy="44" r="7" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="1010" cy="68" r="7" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="1010" cy="92" r="7" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="1010" cy="116" r="7" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="1010" cy="140" r="7" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="1010" cy="164" r="7" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="1010" cy="188" r="7" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="1010" cy="212" r="7" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="1010" cy="236" r="7" fill="#FFFFFF" fill-opacity="0.4"/><circle cx="1100" cy="20" r="7" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="1100" cy="44" r="7" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="1100" cy="68" r="7" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="1100" cy="92" r="7" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="1100" cy="116" r="7" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="1100" cy="140" r="7" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="1100" cy="164" r="7" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="1100" cy="188" r="7" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="1100" cy="212" r="7" fill="#FFFFFF" fill-opacity="0.3"/><circle cx="1100" cy="236" r="7" fill="#FFFFFF" fill-opacity="0.3"/><text x="70" y="66" text-anchor="middle" font-size="13" fill="#D0D1D2">Fable orchestrates</text><text x="230" y="74" text-anchor="middle" font-size="13" fill="#D0D1D2">Opus plans</text><text x="400" y="58" text-anchor="middle" font-size="13" fill="#D0D1D2">the plan</text><text x="230" y="262" text-anchor="middle" font-size="13" fill="#D0D1D2">Haiku collects</text><text x="400" y="270" text-anchor="middle" font-size="13" fill="#D0D1D2">memory</text><text x="830" y="290" text-anchor="middle" font-size="13" fill="#D0D1D2">Sonnet builds, ten agents a round</text></svg></div>
+</header>
+
+<main class="lib">
+  <aside class="side" aria-label="Files"><div class="grp"><h2>Skills <span>6</span></h2><p class="grp-note">one SKILL.md each in .claude/skills/</p><ul><li><a href="#ccgu" data-id="ccgu">ccgu</a></li><li><a href="#ccgu-system-1-research" data-id="ccgu-system-1-research">ccgu-system-1-research</a></li><li><a href="#ccgu-system-2-backend" data-id="ccgu-system-2-backend">ccgu-system-2-backend</a></li><li><a href="#ccgu-system-3-frontend" data-id="ccgu-system-3-frontend">ccgu-system-3-frontend</a></li><li><a href="#ccgu-prompts" data-id="ccgu-prompts">ccgu-prompts</a></li><li><a href="#ccgu-audit-loop" data-id="ccgu-audit-loop">ccgu-audit-loop</a></li></ul></div><div class="grp"><h2>Agents <span>6</span></h2><p class="grp-note">one file each in .claude/agents/</p><ul><li><a href="#study" data-id="study">study</a></li><li><a href="#planner" data-id="planner">planner</a></li><li><a href="#worker-build" data-id="worker-build">worker-build</a></li><li><a href="#worker-long" data-id="worker-long">worker-long</a></li><li><a href="#worker-small" data-id="worker-small">worker-small</a></li><li><a href="#auditor" data-id="auditor">auditor</a></li></ul></div><div class="grp"><h2>Setup <span>5</span></h2><p class="grp-note">the files that connect it</p><ul><li><a href="#claude-md-block" data-id="claude-md-block">CCGU rule for CLAUDE.md</a></li><li><a href="#setup" data-id="setup">Setup, once per repo</a></li><li><a href="#sources" data-id="sources">Sources we study</a></li><li><a href="#pack-template" data-id="pack-template">Prompt pack template</a></li><li><a href="#workflow-script" data-id="workflow-script">The CCGU workflow script</a></li></ul></div><div class="grp"><h2>From ECC <span>13</span></h2><p class="grp-note">copied from ECC v2.2.3</p><ul><li><a href="#ecc-plan" data-id="ecc-plan">/plan</a></li><li><a href="#ecc-tdd-workflow" data-id="ecc-tdd-workflow">tdd-workflow</a></li><li><a href="#ecc-code-review" data-id="ecc-code-review">/code-review</a></li><li><a href="#ecc-build-fix" data-id="ecc-build-fix">/build-fix</a></li><li><a href="#ecc-refactor-clean" data-id="ecc-refactor-clean">/refactor-clean</a></li><li><a href="#ecc-context-budget" data-id="ecc-context-budget">context-budget</a></li><li><a href="#ecc-save-session" data-id="ecc-save-session">/save-session</a></li><li><a href="#ecc-resume-session" data-id="ecc-resume-session">/resume-session</a></li><li><a href="#ecc-model-route" data-id="ecc-model-route">/model-route</a></li><li><a href="#ecc-verification-loop" data-id="ecc-verification-loop">verification-loop</a></li><li><a href="#ecc-dynamic-workflow-mode" data-id="ecc-dynamic-workflow-mode">dynamic-workflow-mode</a></li><li><a href="#ecc-strategic-compact" data-id="ecc-strategic-compact">strategic-compact</a></li><li><a href="#ecc-licence" data-id="ecc-licence">ECC licence and credit</a></li></ul></div></aside>
+
+  <section class="view" id="view" aria-live="polite">
+    <div class="pick">
+      <label for="pick">File</label>
+      <select id="pick"><optgroup label="Skills"><option value="ccgu">ccgu</option><option value="ccgu-system-1-research">ccgu-system-1-research</option><option value="ccgu-system-2-backend">ccgu-system-2-backend</option><option value="ccgu-system-3-frontend">ccgu-system-3-frontend</option><option value="ccgu-prompts">ccgu-prompts</option><option value="ccgu-audit-loop">ccgu-audit-loop</option></optgroup><optgroup label="Agents"><option value="study">study</option><option value="planner">planner</option><option value="worker-build">worker-build</option><option value="worker-long">worker-long</option><option value="worker-small">worker-small</option><option value="auditor">auditor</option></optgroup><optgroup label="Setup"><option value="claude-md-block">CCGU rule for CLAUDE.md</option><option value="setup">Setup, once per repo</option><option value="sources">Sources we study</option><option value="pack-template">Prompt pack template</option><option value="workflow-script">The CCGU workflow script</option></optgroup><optgroup label="From ECC"><option value="ecc-plan">/plan</option><option value="ecc-tdd-workflow">tdd-workflow</option><option value="ecc-code-review">/code-review</option><option value="ecc-build-fix">/build-fix</option><option value="ecc-refactor-clean">/refactor-clean</option><option value="ecc-context-budget">context-budget</option><option value="ecc-save-session">/save-session</option><option value="ecc-resume-session">/resume-session</option><option value="ecc-model-route">/model-route</option><option value="ecc-verification-loop">verification-loop</option><option value="ecc-dynamic-workflow-mode">dynamic-workflow-mode</option><option value="ecc-strategic-compact">strategic-compact</option><option value="ecc-licence">ECC licence and credit</option></optgroup></select>
+    </div>
+
+    <div class="head">
+      <p class="kind" id="d-kind">Skill · Fable, the session model</p>
+      <h1 id="d-title">ccgu</h1>
+      <p class="summary" id="d-summary">The orchestrator. It hears the goal, opens the systems it needs and runs each as a loop of ten agents at a time. Start here.</p>
+      <p class="where" id="d-where"><span>Goes in</span><code>.claude/skills/ccgu/SKILL.md</code></p>
+      <p class="origin" id="d-origin" hidden></p>
+      <div class="acts">
+        <button class="btn primary" id="copy-file" type="button">Copy Markdown</button>
+        <button class="btn second" id="copy-path" type="button">Copy path</button>
+        <span class="said" id="said" role="status"></span>
+      </div>
+      <div class="manual" id="manual" hidden>
+        <p>Copying is blocked in this view. The text below is selected: press Ctrl+C or Cmd+C.</p>
+        <textarea id="manual-text" readonly aria-label="File text to copy"></textarea>
+      </div>
+    </div>
+    <div class="tabs" role="group" aria-label="View">
+      <button class="tab" id="tab-md" type="button" aria-pressed="true">Markdown</button>
+      <button class="tab" id="tab-pv" type="button" aria-pressed="false">Preview</button>
+    </div>
+    <pre class="raw" id="raw" tabindex="0"><code id="raw-code">---
+name: ccgu
+description: CCGU (Claude Chasing Greatness for Us), the orchestrator for multi-agent builds. Hear the goal, open the systems it needs (research, backend, frontend), and run each as a loop of ten agents at a time. Use before launching more than five agents, or when asked to &quot;run CCGU&quot;.
+---
+
+# CCGU
+
+Claude Chasing Greatness for Us. Four models, three systems, ten agents at a time.
+
+You are the orchestrator. You hear the goal, choose the systems, run the loop and check the result. You do not write the plan and you do not write the code: planners and builders do. Keep your context small. Every agent writes to a file and returns a few lines.
+
+## Who does what
+
+| Model | Role | Agent | Job |
+|---|---|---|---|
+| Fable, the session model | Orchestrator | you | Hear the goal, pick the systems, run the loop, approve, audit |
+| Opus | Planner | `planner` | Write the implementation plan and the prompt packs for one system |
+| Sonnet | Builder | `worker-build`, `worker-long` | Build every unit, with its tests |
+| Haiku | Collector | `study`, `worker-small` | Fetch SDK docs, page structure and content; store notes in memory; run the checks |
+
+Work flows down and notes flow back up: you hand the goal to the planner, the planner hands packs to the builders, and everyone reads what the collectors stored in memory.
+
+## The three systems
+
+Each system is its own skill. Load a system only when you open it.
+
+| System | Skill | Open it when | It produces |
+|---|---|---|---|
+| 1 · Research | `ccgu-system-1-research` | Always, first | Notes in `.ccgu/memory/` |
+| 2 · Backend | `ccgu-system-2-backend` | The goal touches data, APIs, services or auth | `.ccgu/plan/backend.md`, packs, the built backend |
+| 3 · Frontend | `ccgu-system-3-frontend` | The goal touches anything people see | `.ccgu/plan/frontend.md`, packs, the built frontend |
+
+Order: System 1, then System 2, then System 3. The frontend builds against the API shapes the backend plan froze. No backend work, skip System 2. No UI, skip System 3.
+
+## Steps
+
+1. **Hear.** Write `.ccgu/brief.md`, 15 lines at most: the goal in one sentence; done when (3 to 5 checks a command or a person can confirm); out of scope; constraints. If the goal or the checks are unclear, ask the user once.
+2. **Choose.** Decide which systems the brief needs, and say which in one line.
+3. **Research.** Open System 1 and run it.
+4. **Plan.** For each of Systems 2 and 3 you opened, launch its `planner`. Launch both in one turn. Each writes a plan and its prompt packs.
+5. **Approve.** Size the run, show the launch card, and wait for a yes. Nothing is built before the yes.
+6. **Build.** Run the loop for System 2, then for System 3.
+7. **Audit.** Load `ccgu-audit-loop` and follow it. Then write `.ccgu/handoff.md` and tell the user in under 15 lines what shipped, what is blocked, and where the handoff file is.
+
+## The loop
+
+Every system runs the same loop. Ten agents at a time, never more.
+
+```text
+repeat
+  take the next 10 units that are ready
+  launch 10 agents, one per unit
+  read their result JSON
+  run the commands in .ccgu/commands.md
+until no units are left
+```
+
+- A unit is ready when the units it depends on are done. Contracts, the files other units import, go in the first round and are frozen after it.
+- A blocked unit is set aside with its reason. It is not retried in the same round.
+- For more than 10 units, run the loop as a dynamic workflow: load `/workflow-authoring` and write one `phase()` per round.
+- Every agent prompt comes from a template in `ccgu-prompts`. Do not write one from scratch.
+
+## Size the run
+
+Count the work units in the plans. A unit is one agent&#x27;s job: it owns its files and has a check that proves it is done.
+
+| Work units | What to launch |
+|---|---|
+| 1 to 5 | No run. Do it in this session. |
+| 6 to 20 | Up to 20 agents, 2 rounds |
+| 21 to 35 | About 30 agents, 3 or 4 rounds |
+| 36 to 55 | About 50 agents, 5 or 6 rounds |
+| 56 to 70 | Up to 70 agents, 7 rounds |
+| More than 70 | Two runs. Finish and audit the first before planning the second. |
+
+Launch units, not headcount. If you cannot name a unit&#x27;s files and its check, it is not a unit yet.
+
+## The launch card
+
+```text
+CCGU plan: &lt;goal&gt;
+Systems:   1 research · 2 backend · 3 frontend
+Notes:     4 new (haiku), 5 reused from memory
+Units:     24 backend + 30 frontend = 54  -&gt;  about 50 agents, 6 rounds of 10
+Builders:  worker-build (sonnet), worker-long for 6 large units
+After:     audit loop, 3 rounds at most
+Trial:     backend round 1 runs first, alone
+Not included: &lt;out of scope&gt;
+```
+
+## Token rules
+
+1. **Ten at a time.** A bad round costs ten agents, not seventy.
+2. **Collect once, remember.** Haiku reads each source once and writes a note. Nobody reads that source on the web again until the note is stale.
+3. **Plan once per system.** One Opus planner writes the plan. Builders do not plan again.
+4. **Files, not chat.** Anything longer than 10 lines goes to a file. Pass the path.
+5. **One owner per file.** Two agents on one file means paying twice.
+6. **Short prompts.** A unit prompt points to its pack. It does not paste the plan.
+7. **Structured returns.** Every agent returns the same small JSON, never a log.
+8. **Clear between systems.** When a system&#x27;s plan and packs are on disk, `/clear` and continue from the files.
+
+## Stop and ask
+
+- more than 2 of the 10 agents in a round come back blocked
+- the commands are red two rounds in a row
+- two units need the same file and cannot be ordered
+- a unit needs a secret, a production system or a destructive command
+- the plans add up to more than 70 units
+
+## Files this skill expects
+
+- Skills: `ccgu-system-1-research`, `ccgu-system-2-backend`, `ccgu-system-3-frontend`, `ccgu-prompts`, `ccgu-audit-loop`
+- Agents in `.claude/agents/`: `study`, `planner`, `worker-build`, `worker-long`, `worker-small`, `auditor`
+- `.ccgu/sources.md`: the SDKs, libraries and reference sites the team studies
+- `.ccgu/packs/_template.md`: the prompt pack template
+
+If one is missing, name it and stop. Do not substitute a general-purpose agent: these agents carry the model, effort and turn limits the workflow depends on.
+</code></pre>
+    <article class="doc" id="doc" hidden><p class="fm-label">Frontmatter</p><pre class="fm"><code>name: ccgu
+description: CCGU (Claude Chasing Greatness for Us), the orchestrator for multi-agent builds. Hear the goal, open the systems it needs (research, backend, frontend), and run each as a loop of ten agents at a time. Use before launching more than five agents, or when asked to &quot;run CCGU&quot;.</code></pre><h1>CCGU</h1>
+<p>Claude Chasing Greatness for Us. Four models, three systems, ten agents at a time.</p>
+<p>You are the orchestrator. You hear the goal, choose the systems, run the loop and check the result. You do not write the plan and you do not write the code: planners and builders do. Keep your context small. Every agent writes to a file and returns a few lines.</p>
+<h2>Who does what</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Role</th>
+<th>Agent</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fable, the session model</td>
+<td>Orchestrator</td>
+<td>you</td>
+<td>Hear the goal, pick the systems, run the loop, approve, audit</td>
+</tr>
+<tr>
+<td>Opus</td>
+<td>Planner</td>
+<td><code>planner</code></td>
+<td>Write the implementation plan and the prompt packs for one system</td>
+</tr>
+<tr>
+<td>Sonnet</td>
+<td>Builder</td>
+<td><code>worker-build</code>, <code>worker-long</code></td>
+<td>Build every unit, with its tests</td>
+</tr>
+<tr>
+<td>Haiku</td>
+<td>Collector</td>
+<td><code>study</code>, <code>worker-small</code></td>
+<td>Fetch SDK docs, page structure and content; store notes in memory; run the checks</td>
+</tr>
+</tbody>
+</table></div>
+<p>Work flows down and notes flow back up: you hand the goal to the planner, the planner hands packs to the builders, and everyone reads what the collectors stored in memory.</p>
+<h2>The three systems</h2>
+<p>Each system is its own skill. Load a system only when you open it.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Skill</th>
+<th>Open it when</th>
+<th>It produces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · Research</td>
+<td><code>ccgu-system-1-research</code></td>
+<td>Always, first</td>
+<td>Notes in <code>.ccgu/memory/</code></td>
+</tr>
+<tr>
+<td>2 · Backend</td>
+<td><code>ccgu-system-2-backend</code></td>
+<td>The goal touches data, APIs, services or auth</td>
+<td><code>.ccgu/plan/backend.md</code>, packs, the built backend</td>
+</tr>
+<tr>
+<td>3 · Frontend</td>
+<td><code>ccgu-system-3-frontend</code></td>
+<td>The goal touches anything people see</td>
+<td><code>.ccgu/plan/frontend.md</code>, packs, the built frontend</td>
+</tr>
+</tbody>
+</table></div>
+<p>Order: System 1, then System 2, then System 3. The frontend builds against the API shapes the backend plan froze. No backend work, skip System 2. No UI, skip System 3.</p>
+<h2>Steps</h2>
+<ol>
+<li><strong>Hear.</strong> Write <code>.ccgu/brief.md</code>, 15 lines at most: the goal in one sentence; done when (3 to 5 checks a command or a person can confirm); out of scope; constraints. If the goal or the checks are unclear, ask the user once.</li>
+<li><strong>Choose.</strong> Decide which systems the brief needs, and say which in one line.</li>
+<li><strong>Research.</strong> Open System 1 and run it.</li>
+<li><strong>Plan.</strong> For each of Systems 2 and 3 you opened, launch its <code>planner</code>. Launch both in one turn. Each writes a plan and its prompt packs.</li>
+<li><strong>Approve.</strong> Size the run, show the launch card, and wait for a yes. Nothing is built before the yes.</li>
+<li><strong>Build.</strong> Run the loop for System 2, then for System 3.</li>
+<li><strong>Audit.</strong> Load <code>ccgu-audit-loop</code> and follow it. Then write <code>.ccgu/handoff.md</code> and tell the user in under 15 lines what shipped, what is blocked, and where the handoff file is.</li>
+</ol>
+<h2>The loop</h2>
+<p>Every system runs the same loop. Ten agents at a time, never more.</p>
+<pre><code class="language-text">repeat
+  take the next 10 units that are ready
+  launch 10 agents, one per unit
+  read their result JSON
+  run the commands in .ccgu/commands.md
+until no units are left
+</code></pre>
+<ul>
+<li>A unit is ready when the units it depends on are done. Contracts, the files other units import, go in the first round and are frozen after it.</li>
+<li>A blocked unit is set aside with its reason. It is not retried in the same round.</li>
+<li>For more than 10 units, run the loop as a dynamic workflow: load <code>/workflow-authoring</code> and write one <code>phase()</code> per round.</li>
+<li>Every agent prompt comes from a template in <code>ccgu-prompts</code>. Do not write one from scratch.</li>
+</ul>
+<h2>Size the run</h2>
+<p>Count the work units in the plans. A unit is one agent's job: it owns its files and has a check that proves it is done.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Work units</th>
+<th>What to launch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 to 5</td>
+<td>No run. Do it in this session.</td>
+</tr>
+<tr>
+<td>6 to 20</td>
+<td>Up to 20 agents, 2 rounds</td>
+</tr>
+<tr>
+<td>21 to 35</td>
+<td>About 30 agents, 3 or 4 rounds</td>
+</tr>
+<tr>
+<td>36 to 55</td>
+<td>About 50 agents, 5 or 6 rounds</td>
+</tr>
+<tr>
+<td>56 to 70</td>
+<td>Up to 70 agents, 7 rounds</td>
+</tr>
+<tr>
+<td>More than 70</td>
+<td>Two runs. Finish and audit the first before planning the second.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Launch units, not headcount. If you cannot name a unit's files and its check, it is not a unit yet.</p>
+<h2>The launch card</h2>
+<pre><code class="language-text">CCGU plan: &lt;goal&gt;
+Systems:   1 research · 2 backend · 3 frontend
+Notes:     4 new (haiku), 5 reused from memory
+Units:     24 backend + 30 frontend = 54  -&gt;  about 50 agents, 6 rounds of 10
+Builders:  worker-build (sonnet), worker-long for 6 large units
+After:     audit loop, 3 rounds at most
+Trial:     backend round 1 runs first, alone
+Not included: &lt;out of scope&gt;
+</code></pre>
+<h2>Token rules</h2>
+<ol>
+<li><strong>Ten at a time.</strong> A bad round costs ten agents, not seventy.</li>
+<li><strong>Collect once, remember.</strong> Haiku reads each source once and writes a note. Nobody reads that source on the web again until the note is stale.</li>
+<li><strong>Plan once per system.</strong> One Opus planner writes the plan. Builders do not plan again.</li>
+<li><strong>Files, not chat.</strong> Anything longer than 10 lines goes to a file. Pass the path.</li>
+<li><strong>One owner per file.</strong> Two agents on one file means paying twice.</li>
+<li><strong>Short prompts.</strong> A unit prompt points to its pack. It does not paste the plan.</li>
+<li><strong>Structured returns.</strong> Every agent returns the same small JSON, never a log.</li>
+<li><strong>Clear between systems.</strong> When a system's plan and packs are on disk, <code>/clear</code> and continue from the files.</li>
+</ol>
+<h2>Stop and ask</h2>
+<ul>
+<li>more than 2 of the 10 agents in a round come back blocked</li>
+<li>the commands are red two rounds in a row</li>
+<li>two units need the same file and cannot be ordered</li>
+<li>a unit needs a secret, a production system or a destructive command</li>
+<li>the plans add up to more than 70 units</li>
+</ul>
+<h2>Files this skill expects</h2>
+<ul>
+<li>Skills: <code>ccgu-system-1-research</code>, <code>ccgu-system-2-backend</code>, <code>ccgu-system-3-frontend</code>, <code>ccgu-prompts</code>, <code>ccgu-audit-loop</code></li>
+<li>Agents in <code>.claude/agents/</code>: <code>study</code>, <code>planner</code>, <code>worker-build</code>, <code>worker-long</code>, <code>worker-small</code>, <code>auditor</code></li>
+<li><code>.ccgu/sources.md</code>: the SDKs, libraries and reference sites the team studies</li>
+<li><code>.ccgu/packs/_template.md</code>: the prompt pack template</li>
+</ul>
+<p>If one is missing, name it and stop. Do not substitute a general-purpose agent: these agents carry the model, effort and turn limits the workflow depends on.</p>
+</article>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Source: <a href="https://github.com/fde2-Nitin/CCGU-Workflow" target="_blank" rel="noopener">github.com/fde2-Nitin/CCGU-Workflow</a>. The Workflow and Agents files were written for this workspace. The twelve files under From ECC are copied unchanged from
+  <a href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener">ECC</a> v2.2.3 at commit 3f14a10, © 2026 Affaan Mustafa, MIT licence.</p>
+</footer>
+
+<script>
+(function () {
+  var docs = [], byId = {}, current = null, firstId = 'ccgu';
+  var el = function (id) { return document.getElementById(id); };
+  var said = el('said'), manual = el('manual'), manualText = el('manual-text');
+  var copyFile = el('copy-file'), copyPath = el('copy-path'), pick = el('pick');
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function show(doc, scroll) {
+    current = doc;
+    el('d-kind').textContent = doc.kind + (doc.model ? ' · ' + doc.model : '');
+    el('d-title').textContent = doc.title;
+    el('d-summary').textContent = doc.summary;
+    var where = el('d-where'), origin = el('d-origin');
+    if (doc.group === 'From ECC') {
+      where.hidden = false;
+      where.innerHTML = '<span>In the ECC repo at</span><code>' + esc(doc.path) + '</code><a target="_blank" rel="noopener" href="' + esc(doc.source) + '">View on GitHub</a>';
+      origin.hidden = false;
+      origin.textContent = doc.kind === 'Licence'
+        ? 'Keep this notice with any copy of the ECC files.'
+        : 'Copied unchanged from ECC. If you installed the ECC plugin, you already have this file. Its claims are ECC’s own and were not re-checked here.';
+    } else if (doc.path) {
+      where.hidden = false;
+      where.innerHTML = '<span>Goes in</span><code>' + esc(doc.path) + '</code>';
+      origin.hidden = true;
+    } else {
+      where.hidden = true; origin.hidden = true;
+    }
+    copyPath.hidden = !doc.path;
+    el('doc').innerHTML = doc.html;
+    el('raw-code').textContent = doc.raw;
+    said.textContent = ''; manual.hidden = true;
+    var links = document.querySelectorAll('.grp a');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('data-id') === doc.id) links[i].setAttribute('aria-current', 'true');
+      else links[i].removeAttribute('aria-current');
+    }
+    pick.value = doc.id;
+    document.title = doc.title + ' · CCGU skill library';
+    if (scroll) el('view').scrollIntoView({ block: 'start' });
+  }
+
+  function route(scroll) {
+    var id = location.hash.replace(/^#/, '');
+    var doc = byId[id];
+    if (!doc) { if (!current && byId[firstId]) show(byId[firstId], false); return; }
+    if (doc !== current) show(doc, scroll); else if (scroll) el('view').scrollIntoView({ block: 'start' });
+  }
+
+  function say(text) { said.textContent = text; }
+
+  function copy(text, done) {
+    function fallback() {
+      manual.hidden = false; manualText.value = text; manualText.focus(); manualText.select(); say('');
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { manual.hidden = true; say(done); }, fallback);
+      } else { fallback(); }
+    } catch (e) { fallback(); }
+  }
+
+  copyFile.addEventListener('click', function () {
+    copy(current ? current.raw : el('raw-code').textContent, 'Markdown copied. Paste it at the path above.');
+  });
+  copyPath.addEventListener('click', function () {
+    var path = current ? current.path : '.claude/skills/ccgu/SKILL.md';
+    copy(path, 'Path copied.');
+  });
+  function setView(md) {
+    el('raw').hidden = !md; el('doc').hidden = md;
+    el('tab-md').setAttribute('aria-pressed', md ? 'true' : 'false');
+    el('tab-pv').setAttribute('aria-pressed', md ? 'false' : 'true');
+  }
+  el('tab-md').addEventListener('click', function () { setView(true); });
+  el('tab-pv').addEventListener('click', function () { setView(false); });
+  pick.addEventListener('change', function () { location.hash = pick.value; });
+  window.addEventListener('hashchange', function () { route(true); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (byId[id] && current && current.id === id) { e.preventDefault(); el('view').scrollIntoView({ block: 'start' }); }
+  });
+
+  var nav = el('nav'), band = el('band');
+  function navState() { nav.classList.toggle('over', band.getBoundingClientRect().bottom > 56); }
+  window.addEventListener('scroll', navState, { passive: true });
+  window.addEventListener('resize', navState);
+  navState();
+
+  fetch('skills.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (list) {
+    docs = list;
+    for (var i = 0; i < docs.length; i++) byId[docs[i].id] = docs[i];
+    current = null;
+    route(!!location.hash && !!byId[location.hash.slice(1)]);
+  }).catch(function () {
+    say('The other files did not load. Reload the page to try again.');
+  });
+})();
+</script>
+</body>
+</html>
