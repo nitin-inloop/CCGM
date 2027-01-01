@@ -1,4 +1,4 @@
-# CCGU: Claude Chasing Greatness for Us
+# CCGM: Claude Chasing Greatness for me
 
 A workflow for Claude Code. One skill, six agents, four models, ten agents at a time.
 
@@ -41,39 +41,39 @@ Five units of work or fewer: no run, the session does it. More than 70: two runs
 
 ## Two variants
 
-Both are installed side by side and share the same six agents and the same `.ccgu/` folder. Pick one per run.
+Both are installed side by side and share the same six agents and the same `.ccgm/` folder. Pick one per run.
 
 | | Single-file (default) | Multi-file |
 |---|---|---|
-| Start it with | `Run CCGU for: ...` | `Run CCGU multi-file for: ...` |
-| Skill | `ccgu`: one `SKILL.md` plus `build.js` and `audit.js` | `ccgu-multi` plus five skills it opens as needed (research, backend, frontend, prompts, audit loop) |
+| Start it with | `Run CCGM for: ...` | `Run CCGM multi-file for: ...` |
+| Skill | `ccgm`: one `SKILL.md` plus `build.js` and `audit.js` | `ccgm-multi` plus five skills it opens as needed (research, backend, frontend, prompts, audit loop) |
 | Orchestrator reads | ~2,000 tokens | ~8,000 tokens, loaded system by system |
 | Workflow scripts | pre-written, run by path | written by the orchestrator each run, from `docs/workflow-script-multi.md` |
 | Build | contracts, then dependency waves, ten agents at once | contracts, then fixed rounds of ten |
 | Audit fixes | one fixer per file | one fixer per finding |
 | Best for | everyday runs: fewer tokens, faster | reading, teaching and changing one system at a time; the 16 prompt templates written out in full |
 
-`CLAUDE.md` sends "run CCGU" and any fan-out of more than five agents to the single-file skill. The multi-file skills only load when asked for by name.
+`CLAUDE.md` sends "run CCGM" and any fan-out of more than five agents to the single-file skill. The multi-file skills only load when asked for by name.
 
 ## Where everything lives
 
 ```text
-CLAUDE.md                              read every session; points to the ccgu skill
+CLAUDE.md                              read every session; points to the ccgm skill
 .claude/
   skills/
-    ccgu/SKILL.md                      single-file: every orchestrator instruction. Start here.
-    ccgu/build.js                      single-file build script: contracts, then dependency waves
-    ccgu/audit.js                      single-file audit script: check, review, fix, three rounds at most
-    ccgu-multi/SKILL.md                multi-file: the orchestrator
-    ccgu-multi-system-1-research/      multi-file: System 1, research
-    ccgu-multi-system-2-backend/       multi-file: System 2, backend
-    ccgu-multi-system-3-frontend/      multi-file: System 3, frontend
-    ccgu-multi-prompts/                multi-file: the prompt frame and 16 templates
-    ccgu-multi-audit-loop/             multi-file: check, audit, fix, repeat
+    ccgm/SKILL.md                      single-file: every orchestrator instruction. Start here.
+    ccgm/build.js                      single-file build script: contracts, then dependency waves
+    ccgm/audit.js                      single-file audit script: check, review, fix, three rounds at most
+    ccgm-multi/SKILL.md                multi-file: the orchestrator
+    ccgm-multi-system-1-research/      multi-file: System 1, research
+    ccgm-multi-system-2-backend/       multi-file: System 2, backend
+    ccgm-multi-system-3-frontend/      multi-file: System 3, frontend
+    ccgm-multi-prompts/                multi-file: the prompt frame and 16 templates
+    ccgm-multi-audit-loop/             multi-file: check, audit, fix, repeat
   agents/                              study, planner, worker-build, worker-long, worker-small, auditor
                                        (each carries its model and its own rules)
   settings.json                        ten agents at a time
-.ccgu/
+.ccgm/
   sources.md                           the SDKs, libraries and sites you study
   memory/                              notes, kept between runs
   packs/_template.md                   the prompt pack template
@@ -86,12 +86,12 @@ Every skill and agent is a plain Markdown file. Open it, copy it, change it.
 
 ## Use it in your repo
 
-1. Copy `CLAUDE.md` (or paste its content into yours), `.claude/` and `.ccgu/` into your repo. If you already have a `.claude/settings.json`, merge the two settings by hand.
-2. Fill in `.ccgu/sources.md`. Lines in `[brackets]` are placeholders.
+1. Copy `CLAUDE.md` (or paste its content into yours), `.claude/` and `.ccgm/` into your repo. If you already have a `.claude/settings.json`, merge the two settings by hand.
+2. Fill in `.ccgm/sources.md`. Lines in `[brackets]` are placeholders.
 3. Open Claude Code on your top model and type:
 
 ```text
-Run CCGU for: <goal in one sentence>.
+Run CCGM for: <goal in one sentence>.
 Done when: <3 to 5 checks>.
 ```
 
